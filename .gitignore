@@ -1,0 +1,38 @@
+
+# Python environment
+.venv/
+venv/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Private credentials
+.env
+
+# Large datasets
+data/raw/*
+data/bronze/*
+data/silver/*
+data/gold/*
+
+# Keep folders in Git
+!data/raw/.gitkeep
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code local settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

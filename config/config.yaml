@@ -1,0 +1,32 @@
+
+project:
+  name: DATA_ENGINEERING_PIPELINE
+  version: 1.0.0
+  environment: development
+
+source:
+  type: local
+  file_format: csv
+  file_path: data/raw/ecommerce.csv
+
+processing:
+  engine: pandas
+
+cleaning:
+  remove_duplicates: true
+  handle_missing_values: true
+  validate_data: true
+
+transformation:
+  enabled: true
+
+storage:
+  format: parquet
+  output_path: data/silver/
+
+analytics:
+  enabled: true
+
+logging:
+  level: INFO
+  file: logs/pipeline.log
