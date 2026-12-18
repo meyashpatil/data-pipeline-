@@ -1,47 +1,61 @@
 
 # Data Engineering Pipeline
 
-## About
-A modular and configurable end-to-end data
-engineering pipeline built using Python.
+## Project Overview
+This project focuses on building a data engineering pipeline for processing, cleaning, transforming, analyzing, and storing large datasets.
 
-## Technologies
+## Technologies Used
 - Python
 - Pandas
 - Polars
 - PySpark
 - DuckDB
 - SQL
-- Databricks
-- Delta Lake
+- Git and GitHub
 
-## Architecture
-1. Data Ingestion
-2. Data Cleaning
-3. Data Transformation
-4. Data Processing
-5. Data Storage
-6. Data Analytics
+## Project Modules
 
-## Data Architecture
-Bronze -> Silver -> Gold
+### 1. Data Ingestion
+- CSV
+- API
+- Database
+- Kaggle
 
-## Project Features
-- Multiple data sources
-- Reusable processing services
-- Configurable processing engines
-- Parquet and Delta storage
-- Big data processing
-- Databricks integration
+### 2. Data Cleaning
+- Missing values
+- Duplicate records
+- Data type handling
+- Data validation
 
-## Installation
+### 3. Data Processing
+- Pandas
+- Polars
+- PySpark
+- DuckDB
 
-```bash
-pip install -r requirements.txt
-```
+### 4. Data Transformation
+- Aggregation
+- Filtering
+- Joins
+- Feature engineering
 
-## Execution
+### 5. Data Storage
+- CSV
+- Database
+- Parquet
 
-```bash
-python main.py
-```
+### 6. Data Analysis
+- SQL analysis
+- Data visualization
+
+## Project Structure
+- config: Configuration files
+- src: Source code
+- requirements.txt: Project dependencies
+- README.md: Project documentation
+- .gitignore: Files ignored by Git
+
+## Project Goal
+To develop a modular and scalable data engineering pipeline
+that supports different data sources, processing engines,
+and storage formats.
