@@ -4,21 +4,32 @@ project:
   version: 1.0.0
   environment: development
 
+
 source:
   type: local
   file_format: csv
-  file_path: data/raw/ecommerce.csv
+  file_path: data/raw/Iris.csv
+  name: null
+  api_url: null
+  db_path: null
+  query: null
+  dataset_slug: null
+  destination: data/raw
 
 processing:
   engine: pandas
 
 cleaning:
+  standardize_data_types: true
   remove_duplicates: true
   handle_missing_values: true
   validate_data: true
 
+
 transformation:
-  enabled: true
+  enabled: false
+  steps: []
+
 
 storage:
   format: parquet

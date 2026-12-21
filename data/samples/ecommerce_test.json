@@ -1,0 +1,21 @@
+
+[
+    {
+        "Order_ID": 101,
+        "Product": "Laptop",
+        "Price": 50000,
+        "City": "Pune"
+    },
+    {
+        "Order_ID": 102,
+        "Product": "Mobile",
+        "Price": 20000,
+        "City": "Mumbai"
+    },
+    {
+        "Order_ID": 103,
+        "Product": "Tablet",
+        "Price": 15000,
+        "City": "Kolhapur"
+    }
+]

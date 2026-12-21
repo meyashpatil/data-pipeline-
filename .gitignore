@@ -36,3 +36,10 @@ logs/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated pipeline metadata
+data/metadata/*
+
+# Generated reports and charts
+reports/*
+!reports/.gitkeep
