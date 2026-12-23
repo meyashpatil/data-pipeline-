@@ -8,7 +8,7 @@ project:
 source:
   type: local
   file_format: csv
-  file_path: data/raw/Iris.csv
+  file_path: data/samples/ecommerce_test.csv
   name: null
   api_url: null
   db_path: null
