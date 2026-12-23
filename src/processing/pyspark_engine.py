@@ -20,10 +20,11 @@ def process_with_pyspark(data, operation="copy", **kwargs):
         )
 
         if operation == "copy":
-            # Spark DataFrames are immutable, so return the same DataFrame.
+
             result = data
 
         elif operation == "sort":
+
             columns = kwargs["columns"]
             ascending = kwargs.get("ascending", True)
 
@@ -38,16 +39,20 @@ def process_with_pyspark(data, operation="copy", **kwargs):
                 )
 
         elif operation == "select":
+
             columns = kwargs["columns"]
             result = data.select(*columns)
 
         elif operation == "describe":
+
             result = data.describe()
 
         elif operation == "count":
+
             result = data.count()
 
         else:
+
             raise ValueError(
                 f"Unsupported PySpark operation: {operation}"
             )
@@ -57,5 +62,6 @@ def process_with_pyspark(data, operation="copy", **kwargs):
         return result
 
     except Exception:
+
         logger.exception("PySpark processing failed.")
         raise

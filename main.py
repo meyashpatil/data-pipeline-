@@ -21,7 +21,7 @@ from src.ingestion.file_detector import detect_file_format
 logger = setup_logger("main_pipeline")
 
 
-def run_pipeline():
+def run_pipeline(source_path_override=None, engine_override=None):
 
     try:
         logger.info("========== DATA PIPELINE STARTED ==========")
@@ -34,9 +34,13 @@ def run_pipeline():
         source_config = config["source"]
         storage_config = config["storage"]
 
-        source_type = source_config["type"]
-
-        file_path = source_config.get("file_path")
+        # Dashboard upload takes priority over config source.
+        if source_path_override:
+            source_type = "local"
+            file_path = str(source_path_override)
+        else:
+            source_type = source_config["type"]
+            file_path = source_config.get("file_path")
 
         output_format = storage_config.get("format", "parquet")
 
@@ -50,14 +54,12 @@ def run_pipeline():
                     "Local file path is missing in config.yaml"
                 )
 
-            # Automatically detect file format
             detected_format = detect_file_format(file_path)
 
             logger.info(
                 f"Automatically detected format: {detected_format}"
             )
 
-            # Ingest using detected format
             data = run_ingestion(
                 detected_format,
                 file_path=file_path
@@ -117,9 +119,7 @@ def run_pipeline():
 
             downloaded_file = supported_files[0]
 
-            detected_format = detect_file_format(
-                downloaded_file
-            )
+            detected_format = detect_file_format(downloaded_file)
 
             logger.info(
                 f"Kaggle file format detected: {detected_format}"
@@ -168,7 +168,6 @@ def run_pipeline():
         )
 
         for column in data_profile["columns"]:
-
             logger.info(
                 f"Column: {column['name']} | "
                 f"Type: {column['detected_type']} | "
@@ -233,9 +232,16 @@ def run_pipeline():
 
         processing_config = config.get("processing", {})
 
+        selected_engine = (
+            engine_override
+            or processing_config.get("engine", "pandas")
+        )
+
+        logger.info(f"Selected processing engine: {selected_engine}")
+
         processed_data = run_processing(
             transformed_data,
-            engine=processing_config.get("engine", "pandas"),
+            engine=selected_engine,
             operation="copy"
         )
 
@@ -278,6 +284,7 @@ def run_pipeline():
         print("------------------------------------")
 
         print("Source:", source_name)
+        print("Engine:", selected_engine)
         print("Records:", len(data))
         print("Cleaned records:", len(cleaned_data))
         print("Final records:", len(processed_data))
@@ -292,7 +299,6 @@ def run_pipeline():
         return processed_data
 
     except Exception:
-
         logger.exception("DATA PIPELINE FAILED")
         raise
 
