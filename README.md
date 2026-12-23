@@ -1,3 +1,86 @@
+## Installation and Setup
+
+### 1. Prerequisites
+
+Before running this project, install:
+
+- Python 3.11 (recommended and tested)
+- Git
+- Visual Studio Code (recommended)
+
+**Note:** Python 3.11 is recommended for compatibility with PySpark 3.5.4.
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/meyashpatil/data-pipeline-.git
+cd data-pipeline-
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+py -3.11 -m venv .venv
+```
+
+### 4. Activate the Environment
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 6. Verify Dependencies
+
+```bash
+python -m pip check
+```
+
+### 7. Run the Data Pipeline
+
+```bash
+python main.py
+```
+
+### 8. Launch the Dashboard
+
+```bash
+python -m streamlit run src/reporting/dashboard.py
+```
+
+### Processing Engines
+
+The project supports:
+
+- Pandas
+- Polars
+- PySpark
+- DuckDB
+
+### Supported Data Sources
+
+- CSV
+- JSON
+- API
+- Kaggle datasets
+- Database sources
+
+### Storage Formats
+
+- CSV
+- Parquet
+- DuckDB
+
+**Note:** PySpark may display Windows Hadoop warnings about `winutils.exe`. These warnings are not necessarily errors if Spark processing completes successfully.
+
 
 # Data Engineering Pipeline
 

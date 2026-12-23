@@ -1,3 +1,4 @@
+import setuptools
 
 from pyspark.sql import DataFrame
 
